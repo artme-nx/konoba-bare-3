@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konoba Bare | Pizza i peka | Prvić Šepurine</title>
+  <meta name="description" content="Konoba Bare na glavnom trgu Prvić Šepurina. Pizza iz pećnice, peka po narudžbi, kava i dalmatinska hrana. Otvoreno cijelu godinu.">
+  <meta name="keywords" content="konoba Bare Prvić, pizza Prvić Šepurine, peka narudžba, kafić Šepurine, restoran Prvić otok, konoba cijela godina">
+  <meta name="author" content="Konoba Bare">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="hr">
+  <meta property="og:title" content="Konoba Bare — Srce Šepurina">
+  <meta property="og:description" content="Pizza, peka i kava na trgu gdje Šepurine žive.">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:locale" content="hr_HR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="de_DE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Konoba Bare",
+    "address": {"@type": "PostalAddress","streetAddress": "Trg 2","addressLocality": "Prvić Šepurine","addressCountry": "HR"},
+    "telephone": "+38522448094",
+    "servesCuisine": ["Dalmatian","Pizza","Croatian"],
+    "openingHours": "Mo Tu We Th Fr Sa Su 00:00-23:59",
+    "priceRange": "€€"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white:  #FFFFFF;
+      --black:  #111111;
+      --blue:   #4A6FA5;
+      --terra:  #B5623A;
+      --gray:   #F4F4F2;
+      --muted:  #888888;
+      --border: #E8E8E5;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* FADE */
+    .fade { opacity: 0; transition: opacity 0.9s ease-out; }
+    .fade.visible { opacity: 1; }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0; z-index: 100;
+      height: 60px;
+      padding: 0 52px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.2px;
+      color: var(--black);
+    }
+
+    .header-right { display: flex; align-items: center; gap: 28px; }
+
+    .header-phone {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .header-phone:hover { color: var(--black); }
+
+    .lang-switcher { display: flex; align-items: center; gap: 8px; }
+    .lang-sep { font-size: 0.65rem; color: var(--border); }
+    .lang-btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 0;
+      letter-spacing: 0.5px;
+    }
+    .lang-btn.active { color: var(--blue); font-weight: 600; }
+
+    /* HERO */
+    .hero {
+      background: var(--blue);
+      padding: 80px 52px 72px;
+      min-height: 72vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 20px;
+    }
+
+    .hero-name {
+      font-weight: 700;
+      font-size: clamp(4.5rem, 13vw, 11rem);
+      line-height: 0.88;
+      color: var(--white);
+      letter-spacing: -3px;
+      margin-bottom: 40px;
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.5;
+      max-width: 400px;
+    }
+
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      padding: 13px 24px;
+      text-decoration: none;
+      display: inline-block;
+      border: 1.5px solid transparent;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .btn-light { background: var(--white); color: var(--blue); border-color: var(--white); }
+    .btn-light:hover { background: rgba(255,255,255,0.88); }
+    .btn-ghost { background: transparent; color: rgba(255,255,255,0.72); border-color: rgba(255,255,255,0.35); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.7); color: var(--white); }
+
+    .btn-dark { background: var(--black); color: var(--white); border-color: var(--black); }
+    .btn-dark:hover { background: #333; }
+    .btn-outline-dark { background: transparent; color: var(--black); border-color: var(--black); }
+    .btn-outline-dark:hover { background: var(--black); color: var(--white); }
+
+    /* STATS */
+    .stats {
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stat-cell {
+      padding: 40px 52px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-cell:last-child { border-right: none; }
+
+    .stat-num {
+      font-weight: 700;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      color: var(--black);
+      line-height: 1;
+      margin-bottom: 8px;
+      letter-spacing: -2px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* FOOD */
+    .food {
+      padding: 96px 52px;
+    }
+
+    .food-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 56px;
+      border-bottom: 2px solid var(--black);
+      padding-bottom: 16px;
+    }
+
+    .food-title {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.5px;
+    }
+
+    .food-subtitle {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+
+    .food-item {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+      padding-right: 48px;
+    }
+
+    .food-item:nth-child(even) {
+      padding-right: 0;
+      padding-left: 48px;
+      border-left: 1px solid var(--border);
+    }
+
+    .food-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 12px;
+    }
+
+    .food-name {
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--black);
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .food-desc {
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* STATEMENT */
+    .statement {
+      background: var(--gray);
+      padding: 96px 52px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .statement-inner {
+      max-width: 880px;
+    }
+
+    .statement-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 24px;
+    }
+
+    .statement-text {
+      font-weight: 700;
+      font-size: clamp(1.6rem, 3.5vw, 2.9rem);
+      line-height: 1.2;
+      color: var(--black);
+      letter-spacing: -1px;
+    }
+
+    .statement-body {
+      margin-top: 28px;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 520px;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: var(--black);
+      padding: 88px 52px;
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-left .contact-title {
+      font-weight: 700;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 28px;
+    }
+
+    .contact-line {
+      font-size: 0.86rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+    .contact-line a { color: inherit; text-decoration: none; }
+    .contact-line a:hover { color: var(--white); }
+
+    .contact-open {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .contact-right {
+      padding-top: 8px;
+    }
+
+    .contact-note {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.38);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .btns-contact { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      padding: 20px 52px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      header { padding: 0 24px; }
+      .header-phone { display: none; }
+      .hero { padding: 56px 24px 48px; min-height: 60vh; }
+      .hero-name { letter-spacing: -1px; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      .stats { grid-template-columns: 1fr; }
+      .stat-cell { border-right: none; border-bottom: 1px solid var(--border); padding: 28px 24px; }
+      .food { padding: 64px 24px; }
+      .food-grid { grid-template-columns: 1fr; }
+      .food-item { padding-right: 0; }
+      .food-item:nth-child(even) { padding-left: 0; border-left: none; }
+      .statement { padding: 64px 24px; }
+      .contact { padding: 64px 24px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+      footer { padding: 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <span class="logo">Konoba Bare</span>
+  <div class="header-right">
+    <a href="tel:+38522448094" class="header-phone">+385 22 448 094</a>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="hr">HR</button>
+      <span class="lang-sep">·</span>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <span class="lang-sep">·</span>
+      <button class="lang-btn" data-lang="de">DE</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-label"
+     data-hr="Trg 2 · Prvić Šepurine · Hrvatska"
+     data-en="Trg 2 · Prvić Šepurine · Croatia"
+     data-de="Trg 2 · Prvić Šepurine · Kroatien">Trg 2 · Prvić Šepurine · Hrvatska</p>
+  <h1 class="hero-name">Konoba<br>Bare</h1>
+  <div class="hero-bottom">
+    <p class="hero-tagline"
+       data-hr="Pizza. Peka. Kava. Na trgu koji se nije promijenio od 1620."
+       data-en="Pizza. Peka. Coffee. On a square unchanged since 1620."
+       data-de="Pizza. Peka. Kaffee. Auf einem Platz, der sich seit 1620 nicht verändert hat.">Pizza. Peka. Kava. Na trgu koji se nije promijenio od 1620.</p>
+    <div class="btns">
+      <a class="btn btn-light" data-wa-type="stol"
+         data-hr="Rezerviraj stol" data-en="Reserve a table" data-de="Tisch reservieren"
+         href="#" target="_blank" rel="noopener">Rezerviraj stol</a>
+      <a class="btn btn-ghost" data-wa-type="peka"
+         data-hr="Naruči peku" data-en="Order peka" data-de="Peka bestellen"
+         href="#" target="_blank" rel="noopener">Naruči peku</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-cell fade">
+    <p class="stat-num">0</p>
+    <p class="stat-label"
+       data-hr="automobila na otoku"
+       data-en="cars on the island"
+       data-de="Autos auf der Insel">automobila na otoku</p>
+  </div>
+  <div class="stat-cell fade">
+    <p class="stat-num">1620</p>
+    <p class="stat-label"
+       data-hr="crkva Sv. Roka, trg isti od tada"
+       data-en="Church of St. Roka, square unchanged since"
+       data-de="Kirche des Hl. Rochus, Platz unverändert seit">crkva Sv. Roka, trg isti od tada</p>
+  </div>
+  <div class="stat-cell fade">
+    <p class="stat-num">12</p>
+    <p class="stat-label"
+       data-hr="minuta brodom iz Vodica"
+       data-en="minutes by boat from Vodice"
+       data-de="Minuten mit dem Boot aus Vodice">minuta brodom iz Vodica</p>
+  </div>
+</div>
+
+<!-- FOOD -->
+<section class="food">
+  <div class="food-header fade">
+    <h2 class="food-title"
+        data-hr="Što nudimo"
+        data-en="What we offer"
+        data-de="Unser Angebot">Što nudimo</h2>
+    <span class="food-subtitle"
+          data-hr="Svaki dan, cijelu godinu"
+          data-en="Every day, all year"
+          data-de="Jeden Tag, das ganze Jahr">Svaki dan, cijelu godinu</span>
+  </div>
+
+  <div class="food-grid">
+    <div class="food-item fade">
+      <span class="food-tag"
+            data-hr="Specijalitet" data-en="Specialty" data-de="Spezialität">Specijalitet</span>
+      <p class="food-name"
+         data-hr="Pizza iz pećnice"
+         data-en="Pizza from the oven"
+         data-de="Pizza aus dem Ofen">Pizza iz pećnice</p>
+      <p class="food-desc"
+         data-hr="Tijesto bez žurbe, peka bez kompromisa. Svaki dan."
+         data-en="Dough without rush, baking without compromise. Every day."
+         data-de="Teig ohne Eile, Backen ohne Kompromisse. Täglich.">Tijesto bez žurbe, peka bez kompromisa. Svaki dan.</p>
+    </div>
+
+    <div class="food-item fade">
+      <span class="food-tag"
+            data-hr="Na narudžbu" data-en="On order" data-de="Auf Bestellung">Na narudžbu</span>
+      <p class="food-name"
+         data-hr="Peka"
+         data-en="Peka"
+         data-de="Peka">Peka</p>
+      <p class="food-desc"
+         data-hr="Meso ili hobotnica, sat i pol ispod žara. Naruči dan-dva unaprijed."
+         data-en="Meat or octopus, an hour and a half under embers. Order a day or two ahead."
+         data-de="Fleisch oder Oktopus, anderthalb Stunden unter Glut. Ein oder zwei Tage vorher bestellen.">Meso ili hobotnica, sat i pol ispod žara. Naruči dan-dva unaprijed.</p>
+    </div>
+
+    <div class="food-item fade">
+      <span class="food-tag"
+            data-hr="Dalmatinsko" data-en="Dalmatian" data-de="Dalmatinisch">Dalmatinsko</span>
+      <p class="food-name"
+         data-hr="Hladna predjela"
+         data-en="Cold starters"
+         data-de="Kalte Vorspeisen">Hladna predjela</p>
+      <p class="food-desc"
+         data-hr="Pršut, sir, masline, srdele, hobotnica, calamari."
+         data-en="Prosciutto, cheese, olives, sardines, octopus, calamari."
+         data-de="Prosciutto, Käse, Oliven, Sardinen, Oktopus, Calamari.">Pršut, sir, masline, srdele, hobotnica, calamari.</p>
+    </div>
+
+    <div class="food-item fade">
+      <span class="food-tag"
+            data-hr="Od jutra" data-en="From morning" data-de="Ab früh">Od jutra</span>
+      <p class="food-name"
+         data-hr="Kava i piće"
+         data-en="Coffee &amp; drinks"
+         data-de="Kaffee &amp; Getränke">Kava i piće</p>
+      <p class="food-desc"
+         data-hr="Prva jutarnja do zadnjeg večernjeg. Domaće vino."
+         data-en="First morning coffee to last evening drink. Local wine."
+         data-de="Erster Morgenkaffee bis zum letzten Abendgetränk. Hauswein.">Prva jutarnja do zadnjeg večernjeg. Domaće vino.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <p class="statement-label fade"
+     data-hr="O otoku"
+     data-en="About the island"
+     data-de="Über die Insel">O otoku</p>
+  <h2 class="statement-text fade"
+      data-hr="Otok bez automobila. Kamene ulice. Plavi kapci. Sve zaštićeno kulturno dobro Hrvatske."
+      data-en="Island without cars. Stone streets. Blue shutters. All protected Croatian cultural heritage."
+      data-de="Insel ohne Autos. Steingassen. Blaue Läden. Alles geschütztes kroatisches Kulturerbe.">Otok bez automobila. Kamene ulice. Plavi kapci. Sve zaštićeno kulturno dobro Hrvatske.</h2>
+  <p class="statement-body fade"
+     data-hr="Prvić Šepurine leži kilometar od Vodica. U selu je ljetnikovac Fausta Vrančića — izumitelja padobrana. Crkva Sv. Roka podignuta 1620. godine i dalje gleda na isti trg. Konoba Bare je tu negdje u sredini svega."
+     data-en="Prvić Šepurine lies a kilometre from Vodice. In the village stands the summer residence of Faust Vrančić — the inventor of the parachute. The Church of St. Roka built in 1620 still faces the same square. Konoba Bare is somewhere in the middle of it all."
+     data-de="Prvić Šepurine liegt einen Kilometer von Vodice entfernt. Im Dorf steht die Sommerresidenz von Faust Vrančić — dem Erfinder des Fallschirms. Die 1620 erbaute Kirche des Hl. Rochus blickt noch immer auf denselben Platz. Die Konoba Bare liegt irgendwo in der Mitte davon.">
+    Prvić Šepurine leži kilometar od Vodica. U selu je ljetnikovac Fausta Vrančića — izumitelja padobrana. Crkva Sv. Roka podignuta 1620. godine i dalje gleda na isti trg. Konoba Bare je tu negdje u sredini svega.</p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <h2 class="contact-title fade"
+          data-hr="Dođi na<br>kavu ili večeru."
+          data-en="Come for<br>coffee or dinner."
+          data-de="Komm auf<br>Kaffee oder Abendessen.">Dođi na<br>kavu ili večeru.</h2>
+      <p class="contact-line fade">Trg 2, Prvić Šepurine</p>
+      <p class="contact-line fade"><a href="tel:+38522448094">+385 22 448 094</a></p>
+      <p class="contact-open fade"
+         data-hr="Otvoreno cijelu godinu"
+         data-en="Open all year round"
+         data-de="Das ganze Jahr geöffnet">Otvoreno cijelu godinu</p>
+    </div>
+    <div class="contact-right fade">
+      <p class="contact-note"
+         data-hr="Peka i hobotnica naručuju se unaprijed — barem dan ranije. Za grupe, nazovi."
+         data-en="Peka and octopus are ordered in advance — at least a day ahead. For groups, call."
+         data-de="Peka und Oktopus werden im Voraus bestellt — mindestens einen Tag vorher. Für Gruppen anrufen.">Peka i hobotnica naručuju se unaprijed — barem dan ranije. Za grupe, nazovi.</p>
+      <div class="btns-contact">
+        <a class="btn btn-dark" data-wa-type="stol"
+           data-hr="Rezerviraj stol" data-en="Reserve a table" data-de="Tisch reservieren"
+           href="#" target="_blank" rel="noopener">Rezerviraj stol</a>
+        <a class="btn btn-outline-dark" data-wa-type="peka"
+           data-hr="Naruči peku" data-en="Order peka" data-de="Peka bestellen"
+           href="#" target="_blank" rel="noopener">Naruči peku</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span data-hr="© 2026 Konoba Bare · Trg 2, Prvić Šepurine"
+        data-en="© 2026 Konoba Bare · Trg 2, Prvić Šepurine"
+        data-de="© 2026 Konoba Bare · Trg 2, Prvić Šepurine">© 2026 Konoba Bare · Trg 2, Prvić Šepurine</span>
+</footer>
+
+<script>
+  const WA = '38522448094';
+  const WA_MSG = {
+    stol: {
+      hr: 'Pozdrav, želim rezervirati stol u Konoba Bare.',
+      en: "Hello, I'd like to reserve a table at Konoba Bare.",
+      de: 'Hallo, ich möchte einen Tisch in der Konoba Bare reservieren.'
+    },
+    peka: {
+      hr: 'Pozdrav, zanima me narudžba peke u Konoba Bare.',
+      en: "Hello, I'd like to order peka at Konoba Bare.",
+      de: 'Hallo, ich möchte Peka in der Konoba Bare bestellen.'
+    }
+  };
+
+  let lang = 'hr';
+  const langBtns = document.querySelectorAll('.lang-btn');
+
+  function setLang(l) {
+    lang = l;
+    langBtns.forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-hr]').forEach(el => {
+      const v = el.dataset[l];
+      if (v !== undefined) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-wa-type]').forEach(btn => {
+      const msg = WA_MSG[btn.dataset.waType][l] || WA_MSG[btn.dataset.waType].hr;
+      btn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    });
+  }
+
+  langBtns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  setLang('hr');
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
